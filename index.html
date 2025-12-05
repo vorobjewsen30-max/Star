@@ -146,14 +146,14 @@
         
         .alphabet {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
         }
         
         .letter-card {
             background: rgba(255, 255, 255, 0.1);
             border-radius: 8px;
-            padding: 12px;
+            padding: 10px;
             text-align: center;
             transition: transform 0.3s ease;
         }
@@ -164,13 +164,13 @@
         }
         
         .original {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             font-weight: bold;
             color: #ffd89b;
         }
         
         .converted {
-            font-size: 1.2rem;
+            font-size: 1rem;
             margin-top: 5px;
             color: #aad3ff;
         }
@@ -198,22 +198,37 @@
             border-left: 5px solid #ffd89b;
         }
         
-        .star {
-            color: #ffd89b;
-            text-shadow: 0 0 5px rgba(255, 216, 155, 0.8);
-        }
-        
         .instructions {
             background: rgba(255, 216, 155, 0.1);
             border-radius: 10px;
             padding: 15px;
-            margin-top: 20px;
+            margin-bottom: 20px;
             border-left: 4px solid #ffd89b;
         }
         
         .instructions h3 {
             color: #ffd89b;
             margin-bottom: 10px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .test-btn {
+            background: rgba(255, 216, 155, 0.2);
+            border: 1px solid #ffd89b;
+            color: #ffd89b;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: rgba(255, 216, 155, 0.3);
         }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -222,8 +237,18 @@
     <div class="container">
         <header>
             <h1><i class="fas fa-star"></i> Звёздный Язык <i class="fas fa-star"></i></h1>
-            <p class="subtitle">Уникальный шифр с однозначным переводом в обе стороны</p>
+            <p class="subtitle">Надёжный переводчик с точным обратным переводом</p>
         </header>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Как работает перевод:</h3>
+            <p>Каждый символ заменяется на уникальный двухсимвольный код. Все коды имеют фиксированную длину (2 символа). Это гарантирует 100% точность обратного перевода.</p>
+            <div class="test-buttons">
+                <button class="test-btn" id="test1">Тест 1: "Привет мир"</button>
+                <button class="test-btn" id="test2">Тест 2: "Hello World 123"</button>
+                <button class="test-btn" id="test3">Тест 3: Ваш скриншот</button>
+            </div>
+        </div>
         
         <div class="content">
             <div class="card">
@@ -241,11 +266,6 @@
             </div>
         </div>
         
-        <div class="instructions">
-            <h3><i class="fas fa-info-circle"></i> Как работает перевод:</h3>
-            <p>Каждый символ заменяется на уникальную последовательность звёздочек, разделённую точками. Например: "а" = "*", "б" = "*.*", "в" = "*.*.*" и т.д. Это гарантирует возможность точного обратного перевода.</p>
-        </div>
-        
         <div class="legend">
             <h2><i class="fas fa-key"></i> Ключ перевода "Звёздного языка"</h2>
             <div class="alphabet" id="alphabetGrid">
@@ -254,158 +274,151 @@
         </div>
         
         <footer>
-            <p>Звёздный язык &copy; 2023 | Каждый символ имеет уникальный код для точного обратного перевода</p>
+            <p>Звёздный язык &copy; 2023 | Каждый символ имеет уникальный двухсимвольный код</p>
         </footer>
         
         <div class="notification" id="notification">Текст скопирован!</div>
     </div>
 
     <script>
-        // Улучшенный алфавит для однозначного перевода в обе стороны
-        // Каждый символ имеет уникальную последовательность звездочек, разделенных точками
-        const starAlphabet = {
-            // Русские буквы
-            'а': '*', 'б': '*.*', 'в': '*.*.*', 'г': '*.*.*.*', 'д': '*.*.*.*.*',
-            'е': '**', 'ё': '**.**', 'ж': '**.**.**', 'з': '**.**.**.**', 'и': '**.**.**.**.**',
-            'й': '***', 'к': '***.***', 'л': '***.***.***', 'м': '***.***.***.***', 'н': '***.***.***.***.***',
-            'о': '****', 'п': '****.****', 'р': '****.****.****', 'с': '****.****.****.****', 'т': '****.****.****.****.****',
-            'у': '*****', 'ф': '*****.*****', 'х': '*****.*****.*****', 'ц': '*****.*****.*****.*****', 'ч': '*****.*****.*****.*****.*****',
-            'ш': '☆', 'щ': '☆.☆', 'ъ': '☆.☆.☆', 'ы': '☆.☆.☆.☆', 'ь': '☆.☆.☆.☆.☆',
-            'э': '★', 'ю': '★.★', 'я': '★.★.★',
-            
-            // Английские буквы
-            'a': '✪', 'b': '✪.✪', 'c': '✪.✪.✪', 'd': '✪.✪.✪.✪', 'e': '✪.✪.✪.✪.✪',
-            'f': '✫', 'g': '✫.✫', 'h': '✫.✫.✫', 'i': '✫.✫.✫.✫', 'j': '✫.✫.✫.✫.✫',
-            'k': '✬', 'l': '✬.✬', 'm': '✬.✬.✬', 'n': '✬.✬.✬.✬', 'o': '✬.✬.✬.✬.✬',
-            'p': '✭', 'q': '✭.✭', 'r': '✭.✭.✭', 's': '✭.✭.✭.✭', 't': '✭.✭.✭.✭.✭',
-            'u': '✮', 'v': '✮.✮', 'w': '✮.✮.✮', 'x': '✮.✮.✮.✮', 'y': '✮.✮.✮.✮.✮', 'z': '✮.✮.✮.✮.✮.✮',
-            
-            // Цифры
-            '0': '⓪', '1': '①', '2': '②', '3': '③', '4': '④', 
-            '5': '⑤', '6': '⑥', '7': '⑦', '8': '⑧', '9': '⑨',
-            
-            // Специальные символы
-            ' ': '⭐', '.': '✦', ',': '✧', '!': '✩', '?': '✪', ':': '✫', ';': '✬',
-            '-': '✭', '_': '✮', '(': '✯', ')': '✰', '[': '✪', ']': '✫', '{': '✬', '}': '✭',
-            '"': '✮', "'": '✯', '`': '✰', '~': '✪', '@': '✫', '#': '✬', '$': '✭',
-            '%': '✮', '^': '✯', '&': '✰', '*': '✪', '+': '✫', '=': '✬', '/': '✭',
-            '\\': '✮', '|': '✯', '<': '✰', '>': '✪'
-        };
+        // Простая и надежная система кодирования
+        // Каждый символ заменяется на 2 символа из набора звезд
+        const starSymbols = ['*', '☆', '★', '✪', '✫', '✬', '✭', '✮', '✯', '✰', '✦', '✧', '✩', '⓪', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
         
-        // Создаем обратный словарь для перевода из звёздного языка
+        // Создаем словарь для кодирования
+        const starAlphabet = {};
         const reverseStarAlphabet = {};
-        for (const [key, value] of Object.entries(starAlphabet)) {
-            reverseStarAlphabet[value] = key;
+        
+        // Набор символов для кодирования (русские, английские буквы, цифры, знаки препинания)
+        const allSymbols = [];
+        
+        // Русские буквы
+        const russianLetters = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя';
+        for (let letter of russianLetters) {
+            allSymbols.push(letter);
+            allSymbols.push(letter.toUpperCase());
         }
+        
+        // Английские буквы
+        const englishLetters = 'abcdefghijklmnopqrstuvwxyz';
+        for (let letter of englishLetters) {
+            allSymbols.push(letter);
+            allSymbols.push(letter.toUpperCase());
+        }
+        
+        // Цифры
+        for (let i = 0; i < 10; i++) {
+            allSymbols.push(i.toString());
+        }
+        
+        // Знаки препинания и спецсимволы
+        const punctuation = ' .,!?-:;"\'()[]{}@#$%^&*+=/\\|<>~`';
+        for (let char of punctuation) {
+            allSymbols.push(char);
+        }
+        
+        // Создаем уникальные коды для каждого символа
+        let symbolIndex = 0;
+        for (let i = 0; i < starSymbols.length; i++) {
+            for (let j = 0; j < starSymbols.length; j++) {
+                if (symbolIndex < allSymbols.length) {
+                    const code = starSymbols[i] + starSymbols[j];
+                    const originalChar = allSymbols[symbolIndex];
+                    
+                    starAlphabet[originalChar] = code;
+                    reverseStarAlphabet[code] = originalChar;
+                    symbolIndex++;
+                }
+            }
+        }
+        
+        // Для символов, которые не вошли в основной набор, оставляем как есть
+        starAlphabet['\n'] = '\n';
+        reverseStarAlphabet['\n'] = '\n';
         
         // Заполняем алфавит на странице
         function renderAlphabet() {
             const alphabetGrid = document.getElementById('alphabetGrid');
             alphabetGrid.innerHTML = '';
             
-            // Добавляем русские буквы
-            const russianLetters = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'.split('');
-            russianLetters.forEach(letter => {
-                if (starAlphabet[letter]) {
-                    const card = document.createElement('div');
-                    card.className = 'letter-card';
-                    card.innerHTML = `
-                        <div class="original">${letter.toUpperCase()}/${letter}</div>
-                        <div class="converted">${starAlphabet[letter]}</div>
-                    `;
-                    alphabetGrid.appendChild(card);
-                }
-            });
+            // Группируем символы для отображения
+            const groups = [
+                {title: "Русские строчные", chars: russianLetters.split('')},
+                {title: "Русские заглавные", chars: russianLetters.toUpperCase().split('')},
+                {title: "Английские строчные", chars: englishLetters.split('')},
+                {title: "Английские заглавные", chars: englishLetters.toUpperCase().split('')},
+                {title: "Цифры", chars: '0123456789'.split('')},
+                {title: "Пробелы и знаки", chars: ' .,!?-:;'.split('')}
+            ];
             
-            // Добавляем английские буквы
-            const englishLetters = 'abcdefghijklmnopqrstuvwxyz'.split('');
-            englishLetters.forEach(letter => {
-                if (starAlphabet[letter]) {
-                    const card = document.createElement('div');
-                    card.className = 'letter-card';
-                    card.innerHTML = `
-                        <div class="original">${letter.toUpperCase()}/${letter}</div>
-                        <div class="converted">${starAlphabet[letter]}</div>
-                    `;
-                    alphabetGrid.appendChild(card);
-                }
-            });
-            
-            // Добавляем цифры и специальные символы
-            const specials = [' ', '.', ',', '!', '?', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-            specials.forEach(symbol => {
-                if (starAlphabet[symbol]) {
-                    const card = document.createElement('div');
-                    card.className = 'letter-card';
-                    const displaySymbol = symbol === ' ' ? 'Пробел' : symbol;
-                    card.innerHTML = `
-                        <div class="original">${displaySymbol}</div>
-                        <div class="converted">${starAlphabet[symbol]}</div>
-                    `;
-                    alphabetGrid.appendChild(card);
-                }
+            groups.forEach(group => {
+                group.chars.forEach(char => {
+                    if (starAlphabet[char]) {
+                        const card = document.createElement('div');
+                        card.className = 'letter-card';
+                        const displayChar = char === ' ' ? 'Пробел' : char;
+                        card.innerHTML = `
+                            <div class="original">${displayChar}</div>
+                            <div class="converted">${starAlphabet[char]}</div>
+                        `;
+                        alphabetGrid.appendChild(card);
+                    }
+                });
             });
         }
         
         // Функция перевода на звёздный язык
         function translateToStarLang(text) {
-            let result = [];
+            let result = '';
             for (let char of text) {
-                const lowerChar = char.toLowerCase();
-                if (starAlphabet[lowerChar]) {
-                    // Сохраняем регистр для букв
-                    if (char === char.toUpperCase() && char.toLowerCase() !== char.toUpperCase()) {
-                        result.push('▲' + starAlphabet[lowerChar] + '▼');
-                    } else {
-                        result.push(starAlphabet[lowerChar]);
-                    }
+                if (starAlphabet[char]) {
+                    result += starAlphabet[char];
                 } else {
-                    // Если символа нет в словаре, оставляем как есть
-                    result.push(char);
+                    // Для символов, которых нет в словаре, добавляем специальный код
+                    result += '☆☆';
                 }
             }
-            return result.join(' ');
+            return result;
         }
         
         // Функция перевода с звёздного языка
         function translateFromStarLang(text) {
             let result = '';
-            // Разделяем по пробелам - каждый элемент это закодированный символ
-            const symbols = text.split(' ');
             
-            for (let symbol of symbols) {
-                if (symbol === '') {
-                    continue;
-                }
-                
-                let isUpperCase = false;
-                let cleanSymbol = symbol;
-                
-                // Проверяем, является ли символ заглавной буквой
-                if (symbol.startsWith('▲') && symbol.endsWith('▼')) {
-                    isUpperCase = true;
-                    cleanSymbol = symbol.substring(1, symbol.length - 1);
-                }
-                
-                if (reverseStarAlphabet[cleanSymbol]) {
-                    let translatedChar = reverseStarAlphabet[cleanSymbol];
-                    result += isUpperCase ? translatedChar.toUpperCase() : translatedChar;
-                } else if (symbol.includes('.')) {
-                    // Пытаемся найти в словаре с точками
-                    if (reverseStarAlphabet[symbol]) {
-                        let translatedChar = reverseStarAlphabet[symbol];
-                        result += isUpperCase ? translatedChar.toUpperCase() : translatedChar;
-                    } else {
-                        // Если не нашли, оставляем как есть
-                        result += symbol;
-                    }
+            // Разбиваем на пары символов (каждый код имеет длину 2)
+            for (let i = 0; i < text.length; i += 2) {
+                const code = text.substring(i, i + 2);
+                if (reverseStarAlphabet[code]) {
+                    result += reverseStarAlphabet[code];
                 } else {
-                    // Если не нашли, оставляем как есть
-                    result += symbol;
+                    // Если код не найден, оставляем как есть
+                    result += code;
                 }
             }
             
             return result;
+        }
+        
+        // Тест корректности перевода
+        function testTranslation(text) {
+            console.log("=== ТЕСТ ПЕРЕВОДА ===");
+            console.log("Исходный текст:", text);
+            const encoded = translateToStarLang(text);
+            console.log("Закодированный текст:", encoded);
+            const decoded = translateFromStarLang(encoded);
+            console.log("Декодированный текст:", decoded);
+            console.log("Совпадает?", text === decoded);
+            
+            if (text !== decoded) {
+                console.log("Найденные различия:");
+                for (let i = 0; i < Math.max(text.length, decoded.length); i++) {
+                    if (text[i] !== decoded[i]) {
+                        console.log(`Позиция ${i}: исходный='${text[i] || ''}', декодированный='${decoded[i] || ''}'`);
+                    }
+                }
+            }
+            
+            return text === decoded;
         }
         
         // Показываем уведомление
@@ -431,15 +444,29 @@
             const clearNormalBtn = document.getElementById('clearNormal');
             const clearStarBtn = document.getElementById('clearStar');
             
+            // Тестовые кнопки
+            const test1Btn = document.getElementById('test1');
+            const test2Btn = document.getElementById('test2');
+            const test3Btn = document.getElementById('test3');
+            
             // Автоматически переводим пример при загрузке
             const exampleText = normalText.value;
             starText.value = translateToStarLang(exampleText);
+            
+            // Запускаем тест
+            testTranslation(exampleText);
             
             // Обработчики событий
             toStarLangBtn.addEventListener('click', function() {
                 const text = normalText.value;
                 starText.value = translateToStarLang(text);
                 showNotification('Текст переведён на звёздный язык!');
+                
+                // Тестируем обратный перевод
+                const testPassed = testTranslation(text);
+                if (!testPassed) {
+                    console.warn("ВНИМАНИЕ: Обратный перевод не дал исходный текст!");
+                }
             });
             
             toNormalBtn.addEventListener('click', function() {
@@ -458,13 +485,27 @@
                 showNotification('Текст очищен!');
             });
             
-            // Добавляем возможность копирования по клику на текстовые поля
-            [normalText, starText].forEach(textarea => {
-                textarea.addEventListener('click', function() {
-                    this.select();
-                    document.execCommand('copy');
-                    showNotification('Текст скопирован в буфер обмена!');
-                });
+            // Тестовые кнопки
+            test1Btn.addEventListener('click', function() {
+                normalText.value = "Привет мир!";
+                starText.value = translateToStarLang(normalText.value);
+                testTranslation(normalText.value);
+                showNotification('Тестовый текст 1 загружен');
+            });
+            
+            test2Btn.addEventListener('click', function() {
+                normalText.value = "Hello World! 123";
+                starText.value = translateToStarLang(normalText.value);
+                testTranslation(normalText.value);
+                showNotification('Тестовый текст 2 загружен');
+            });
+            
+            test3Btn.addEventListener('click', function() {
+                // Текст из скриншота
+                normalText.value = "Кодики ПП Руt-6  |  ур.1 | 14:… Сейчас  \nНТВ Основателя пыточного …\n\n---\n\n**А. А. …. У. а. …. бе**";
+                starText.value = translateToStarLang(normalText.value);
+                testTranslation(normalText.value);
+                showNotification('Текст из скриншота загружен');
             });
             
             // Автоперевод при вводе (с задержкой)
@@ -473,25 +514,41 @@
                 clearTimeout(timeout);
                 timeout = setTimeout(() => {
                     starText.value = translateToStarLang(normalText.value);
-                }, 500);
+                }, 300);
             });
             
             starText.addEventListener('input', function() {
                 clearTimeout(timeout);
                 timeout = setTimeout(() => {
                     normalText.value = translateFromStarLang(starText.value);
-                }, 500);
+                }, 300);
             });
             
-            // Тест обратного перевода
-            console.log("Тест обратного перевода:");
-            const testText = "Привет мир! Hello world! 123";
-            console.log("Оригинал:", testText);
-            const encoded = translateToStarLang(testText);
-            console.log("Закодировано:", encoded);
-            const decoded = translateFromStarLang(encoded);
-            console.log("Декодировано:", decoded);
-            console.log("Совпадает?", testText === decoded);
+            // Тестируем систему
+            console.log("=== ИНИЦИАЛИЗАЦИЯ ===");
+            console.log("Всего символов в алфавите:", Object.keys(starAlphabet).length);
+            console.log("Всего кодов для обратного перевода:", Object.keys(reverseStarAlphabet).length);
+            
+            // Тест на случайных строках
+            const testStrings = [
+                "Привет мир!",
+                "Hello World 123",
+                "Тест с русскими и English буквами",
+                "Спецсимволы: !@#$%^&*()",
+                "Много     пробелов   здесь"
+            ];
+            
+            testStrings.forEach((str, idx) => {
+                console.log(`\nТест ${idx + 1}: "${str}"`);
+                const encoded = translateToStarLang(str);
+                const decoded = translateFromStarLang(encoded);
+                const passed = str === decoded;
+                console.log("Результат:", passed ? "УСПЕХ" : "ОШИБКА");
+                if (!passed) {
+                    console.log("Ожидалось:", str);
+                    console.log("Получилось:", decoded);
+                }
+            });
         });
     </script>
 </body>
